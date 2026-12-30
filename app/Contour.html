@@ -703,7 +703,7 @@ selectRoute(trails[0]);
 const observer=new ResizeObserver(schedule);
 observer.observe(map); observer.observe(chart);
 if(!trails[0].image && location.protocol==='https:' && 'serviceWorker' in navigator)
-  navigator.serviceWorker.register('./sw.js').catch(()=>message('Offline cache unavailable. Keep the local app folder to use offline.'));
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
