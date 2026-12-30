@@ -1,10 +1,12 @@
 # Contour
 
+**[Open the live app](https://sashun8.github.io/contour-trails/)**
+
 ![Contour showing a trail on a contour map with its elevation profile](docs/desktop.jpg)
 
 A small offline trail viewer built with AI coding tools.
 
-**Open [app/Contour.html](app/Contour.html)** in a current browser. That one file includes the four maps and works in airplane mode. On a phone, open it in a browser that runs local HTML and JavaScript. Some file preview apps only display a document.
+**To run it,** download this repo (**Code**, then **Download ZIP**), unzip it and open `app/Contour.html` in a current browser. GitHub only shows the source. That one file includes the four maps and works in airplane mode. On a phone, open it in a browser that runs local HTML and JavaScript. Some file preview apps only display a document.
 
 The editable version starts at [app/index.html](app/index.html). Keep the rest of `app/` alongside it. No installation, build, account, external libraries or map service required. On a static HTTPS host the editable version also caches its fixed assets after the first successful visit. Browser caches can be evicted. Keep the portable copy for dependable offline use.
 
@@ -48,7 +50,7 @@ The references below identify the recorded sources and terms.
 
 **Elevation** courtesy of the U.S. Geological Survey, 3D Elevation Program (3DEP) ImageServer. These are US public domain. See [USGS credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).
 
-The offline preparation script samples the projected grids along the mapped lines at intervals of at most about 12 m. It smooths the profile with a Gaussian filter (24 m standard deviation, 48 m on Barr). Shaded relief uses northwest illumination, elevation tints, local relief and contours. The colours do not classify vegetation. Cliff edges, bridges, simplified tracks and smoothing can shift slope and elevation estimates. The displayed figures are calculated from the bundled data, independent of published trail statistics.
+The maps and profiles were prepared once by a separate script that is not in this repo. It samples the projected grids along the mapped lines at intervals of at most about 12 m. It then smooths the profile with a Gaussian filter (24 m standard deviation, 48 m on Barr). Shaded relief uses northwest illumination, elevation tints, local relief and contours. The colours do not classify vegetation. Cliff edges, bridges, simplified tracks and smoothing can shift slope and elevation estimates. The displayed figures are calculated from the bundled data, independent of published trail statistics.
 
 New application code uses browser APIs and system fonts. No third-party code or fonts are bundled. The application code is MIT licensed; the map data keeps the terms above.
 
@@ -57,3 +59,4 @@ New application code uses browser APIs and system fonts. No third-party code or 
 From the project folder run `node --test tests/*.test.js` with current Node and Python 3. Tests cover the math, GPX logic, all four datasets, simulated controls, cache paths and portable file integrity. GPX tests use Python’s XML parser as a DOM stand-in.
 
 - `node tools/portable.cjs` refreshes the optional all-in-one copy after editing the static files.
+- `tools/record.cjs` runs the app against a stand-in page and records what it draws. The viewer tests use it.
