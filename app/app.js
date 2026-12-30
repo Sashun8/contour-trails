@@ -24,6 +24,8 @@ function render() {
   $('in').disabled=state.view.zoom>=12;
   $('out').disabled=state.view.zoom<=1;
   $('steep').setAttribute('aria-pressed',String(highlight));
+  // At full view there is nothing to pan, so let a finger on the map scroll the page.
+  map.style.touchAction=state.view.zoom>1?'none':'pan-y pinch-zoom';
   const reading=point ? distance(point.d)+(a.complete?' · '+height(point.z):'') :
     a.complete ? height(a.low)+' – '+height(a.high) : 'No elevation data';
   put('reading',reading);

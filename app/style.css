@@ -62,15 +62,15 @@ canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
   :root{--pad:20px}
   main{grid-template-columns:100%;grid-template-rows:auto;grid-template-areas:"header" "choose" "map" "stats" "profile" "details" "footer"}
   header{padding:10px 0;gap:8px}.brand{font-size:20px;gap:5px}.brand svg{width:32px}
-  #units,.compact{font-size:12px;padding:0 9px}.compact{display:block}
+  #units,.compact{font-size:13px;padding:0 11px;min-height:44px}.compact{display:block}
   .choose{padding:14px 0 12px}.selector{margin:1px -6px}h1{font-size:32px}.direction{font-size:13px}
   #map{grid-area:map;min-height:0;height:clamp(300px,40svh,480px);margin:0;border:0}
-  .controls{top:12px;right:12px}.controls button{width:40px;height:40px}
-  .credit{font-size:10px}
+  .controls{top:12px;right:12px}.controls button{width:44px;height:44px}
+  .credit{font-size:11px}
   .stats{padding:16px 0;row-gap:14px;border-top:0}
-  .stats strong{font-size:23px;margin:1px 0}.stats small{font-size:12px}
+  .stats strong{font-size:26px;margin:1px 0}.stats small{font-size:13px}
   .profile{grid-area:profile;height:210px;border:none;padding:14px var(--pad) 10px}
-  #reading{font-size:12px}
+  #reading{font-size:13px}
   .details{border-top:1px solid var(--rule);padding:15px 0}
   footer{padding-bottom:18px}.drop{display:none}
 }
